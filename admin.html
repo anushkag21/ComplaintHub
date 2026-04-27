@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard — ComplaintHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="admin.css"/>
+</head>
+<body>
+<div class="page-wrapper">
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo"><span class="logo-icon">⬡</span><span class="logo-text">ComplaintHub</span></div>
+      <p class="header-sub">Admin Dashboard</p>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+        <span style="color:rgba(255,255,255,.75);font-size:13px">🛡️ Admin</span>
+        <a href="login.html" class="admin-link" onclick="sessionStorage.clear()">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-wrapper">
+    <div class="admin-top">
+      <div>
+        <h1 class="admin-title">Complaint Management</h1>
+        <p class="admin-sub">View, filter and update all customer complaints</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <a href="http://localhost:3000/export-csv" class="refresh-btn" style="text-decoration:none;background:#1d9e75;color:white;border-color:#1d9e75">⬇ Export CSV</a>
+        <button class="refresh-btn" onclick="loadStats();loadComplaints()">↻ Refresh</button>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="kpi-num" id="kTotal">—</div><div class="kpi-label">Total Complaints</div></div>
+      <div class="kpi-card kpi-red"><div class="kpi-num" id="kHigh">—</div><div class="kpi-label">High Priority</div></div>
+      <div class="kpi-card kpi-amber"><div class="kpi-num" id="kPending">—</div><div class="kpi-label">Pending</div></div>
+      <div class="kpi-card kpi-blue"><div class="kpi-num" id="kProgress">—</div><div class="kpi-label">In Progress</div></div>
+      <div class="kpi-card kpi-green"><div class="kpi-num" id="kResolved">—</div><div class="kpi-label">Resolved</div></div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-bar">
+      <div class="filter-group"><label>Status</label>
+        <select id="fStatus"><option value="">All Status</option><option>Pending</option><option>In Progress</option><option>Resolved</option></select>
+      </div>
+      <div class="filter-group"><label>Type</label>
+        <select id="fType"><option value="">All Types</option><option>Credit Card</option><option>Debit Card</option><option>Loan</option><option>Other</option></select>
+      </div>
+      <div class="filter-group"><label>Priority</label>
+        <select id="fPriority"><option value="">All Priority</option><option>High</option><option>Medium</option><option>Low</option></select>
+      </div>
+      <div class="filter-group"><label>From Date</label><input type="date" id="fDateFrom"/></div>
+      <div class="filter-group"><label>To Date</label><input type="date" id="fDateTo"/></div>
+      <button class="filter-btn" onclick="loadComplaints()">Apply</button>
+      <button class="filter-btn reset-btn" onclick="resetFilters()">Reset</button>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrap">
+      <div class="table-header-row">
+        <h2 class="table-title">All Complaints</h2>
+        <span class="table-count" id="tableCount">Loading...</span>
+      </div>
+      <div id="loadingMsg" class="loading-msg">⏳ Loading complaints...</div>
+      <div style="overflow-x:auto">
+        <table class="complaints-table" id="complaintsTable" style="display:none">
+          <thead><tr>
+            <th>Complaint ID</th><th>Customer</th><th>Bank</th><th>Card Number</th><th>Type</th>
+            <th>Priority</th><th>Sentiment</th><th>Date</th>
+            <th>Description</th><th>Status</th><th>Update Status</th>
+          </tr></thead>
+          <tbody id="complaintsBody"></tbody>
+        </table>
+      </div>
+      <div id="emptyMsg" class="empty-msg" style="display:none">No complaints found for selected filters.</div>
+    </div>
+  </div>
+
+  <footer class="footer"><p>ComplaintHub Admin — All data synced with MySQL • Auto-refreshes every 30s</p></footer>
+</div>
+<script src="admin.js"></script>
+</body>
+</html>

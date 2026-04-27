@@ -1,0 +1,64 @@
+.admin-wrapper{max-width:1300px;margin:32px auto;padding:0 24px}
+.admin-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px}
+.admin-title{font-family:'DM Serif Display',serif;font-size:28px;color:#111827;margin-bottom:4px}
+.admin-sub{font-size:14px;color:#6b7280}
+.refresh-btn{padding:8px 18px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit;color:#374151}
+.refresh-btn:hover{background:#e5e7eb}
+
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+.kpi-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px 16px;text-align:center;border-top:3px solid #e5e7eb}
+.kpi-card.kpi-red{border-top-color:#e24b4a}
+.kpi-card.kpi-amber{border-top-color:#d97706}
+.kpi-card.kpi-green{border-top-color:#1d9e75}
+.kpi-card.kpi-blue{border-top-color:#1a56db}
+.kpi-num{font-size:34px;font-weight:600;color:#111827;line-height:1}
+.kpi-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;margin-top:6px}
+.kpi-red   .kpi-num{color:#e24b4a}
+.kpi-amber .kpi-num{color:#d97706}
+.kpi-green .kpi-num{color:#1d9e75}
+.kpi-blue  .kpi-num{color:#1a56db}
+
+.filters-bar{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px}
+.filter-group{display:flex;flex-direction:column;gap:4px}
+.filter-group label{font-size:11px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:.4px}
+.filter-group select,.filter-group input{padding:7px 10px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:13px;background:#fafafa;outline:none;font-family:inherit;min-width:120px}
+.filter-btn{padding:8px 20px;background:#1a56db;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;align-self:flex-end;font-family:inherit}
+.filter-btn:hover{background:#1240a8}
+.reset-btn{background:#f3f4f6;color:#374151;border:1px solid #e5e7eb}
+.reset-btn:hover{background:#e5e7eb}
+
+.table-wrap{background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden}
+.table-header-row{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #e5e7eb}
+.table-title{font-size:16px;font-weight:600;color:#111827}
+.table-count{font-size:13px;color:#6b7280;background:#f3f4f6;padding:4px 12px;border-radius:20px}
+.loading-msg,.empty-msg{text-align:center;padding:48px;color:#9ca3af;font-size:14px}
+
+.complaints-table{width:100%;border-collapse:collapse;font-size:13px}
+.complaints-table th{background:#f9fafb;padding:10px 14px;text-align:left;font-size:11px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid #e5e7eb;white-space:nowrap}
+.complaints-table td{padding:12px 14px;border-bottom:1px solid #f3f4f6;color:#374151;vertical-align:middle}
+.complaints-table tr:last-child td{border-bottom:none}
+.complaints-table tr:hover td{background:#fafafa}
+
+.cid-cell{font-family:monospace;font-weight:700;color:#1a56db;font-size:12px;white-space:nowrap}
+.desc-cell{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#6b7280;font-size:12px}
+.type-pill{background:#ede9fe;color:#5b21b6;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:500}
+.update-cell{white-space:nowrap}
+
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;white-space:nowrap}
+.badge-high{background:#fdecea;color:#c0392b}
+.badge-medium{background:#fef3c7;color:#92400e}
+.badge-low{background:#f0fdf4;color:#065f46}
+.badge-pending{background:#fef3c7;color:#92400e}
+.badge-progress{background:#dbeafe;color:#1e40af}
+.badge-resolved{background:#d1fae5;color:#065f46}
+.badge-angry{background:#fdecea;color:#c0392b}
+.badge-neutral{background:#f3f4f6;color:#374151}
+.badge-happy{background:#d1fae5;color:#065f46}
+
+.status-select{padding:5px 8px;border:1.5px solid #e5e7eb;border-radius:6px;font-size:12px;background:#fafafa;cursor:pointer;font-family:inherit}
+.update-btn{padding:5px 12px;background:#1a56db;color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer;font-family:inherit;margin-left:6px}
+.update-btn:hover{background:#1240a8}
+.updated-flash{color:#1d9e75;font-size:11px;margin-left:6px;font-weight:600}
+
+.user-greeting{color:rgba(255,255,255,.85);font-size:13px}
+.card-cell{font-family:monospace;font-size:12px;color:#6b7280;letter-spacing:1px}

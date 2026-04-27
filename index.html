@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Customer Complaint Portal — ComplaintHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="page-wrapper">
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo"><span class="logo-icon">⬡</span><span class="logo-text">ComplaintHub</span></div>
+      <p class="header-sub">Customer Portal</p>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+        <span class="user-greeting" id="userGreeting"></span>
+        <a href="login.html" class="admin-link" onclick="logout()">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <aside class="info-panel">
+      <div class="info-card">
+        <div class="info-icon">📋</div>
+        <h2>Submit a Complaint</h2>
+        <p>Fill in the form. Your complaint ID will be auto-generated. Priority is auto-detected from your description.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="step-num">01</span><div><strong>Describe issue</strong><p>We auto-detect type and priority.</p></div></div>
+        <div class="step"><span class="step-num">02</span><div><strong>Get Complaint ID</strong><p>Receive a unique ID like CMP-2026-0001.</p></div></div>
+        <div class="step"><span class="step-num">03</span><div><strong>Track Status</strong><p>Admin updates Pending → Resolved.</p></div></div>
+      </div>
+      <div class="types-box">
+        <p class="types-title">Priority Levels</p>
+        <div class="type-tags">
+          <span class="tag tag-red">🔴 High — Fraud/Theft</span>
+          <span class="tag tag-amber">🟡 Medium — Delays</span>
+          <span class="tag tag-green">🟢 Low — General</span>
+        </div>
+      </div>
+    </aside>
+
+    <section class="form-panel">
+      <div class="form-card">
+        <h1 class="form-title">Register Complaint</h1>
+        <p class="form-sub">All fields required • Priority & type auto-detected from description</p>
+
+        <div id="successMsg" class="success-msg hidden">
+          <div class="success-top">
+            <span class="success-icon">✓</span>
+            <div><strong>Complaint Submitted Successfully!</strong><p>Your complaint has been recorded in the system.</p></div>
+          </div>
+          <div class="complaint-id-box">
+            <div class="cid-label">Your Complaint ID</div>
+            <div class="cid-value" id="complaintIdDisplay">—</div>
+            <div class="cid-meta">
+              <span class="priority-badge" id="priorityBadge">—</span>
+              <span class="sentiment-badge" id="sentimentBadge">—</span>
+              <span class="type-detected" id="typeDetected">—</span>
+            </div>
+            <p class="cid-note">📌 Save this ID to track your complaint status with admin.</p>
+          </div>
+        </div>
+
+        <div id="errorMsg" class="error-msg hidden">
+          <span class="error-icon">✕</span>
+          <div><strong>Submission Failed</strong><p id="errorText">Please try again.</p></div>
+        </div>
+
+        <form id="complaintForm" novalidate>
+          <div class="field-group">
+            <label for="customerName">Customer Name</label>
+            <input type="text" id="customerName" placeholder="e.g. Ravi Kumar"/>
+            <span class="field-error" id="nameErr"></span>
+          </div>
+          <div class="field-group">
+            <label for="complaintType">Complaint Type <span class="auto-tag">auto-detected if left blank</span></label>
+            <div class="select-wrapper">
+              <select id="complaintType">
+                <option value="">— Auto-detect from description —</option>
+                <option value="Credit Card">Credit Card</option>
+                <option value="Debit Card">Debit Card</option>
+                <option value="Loan">Loan</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label for="bankName">Bank Name</label>
+              <input type="text" id="bankName" placeholder="e.g. HDFC, SBI, ICICI"/>
+              <span class="field-error" id="bankErr"></span>
+            </div>
+            <div class="field-group">
+              <label for="cardNumber">Card Number <span class="auto-tag">stored securely</span></label>
+              <input type="text" id="cardNumber" placeholder="e.g. 4111 1111 1111 1111" maxlength="19"/>
+              <span class="field-error" id="cardErr"></span>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label for="complaintDate">Date of Complaint</label>
+              <input type="date" id="complaintDate"/>
+              <span class="field-error" id="dateErr"></span>
+            </div>
+          </div>
+          <div class="priority-preview" id="priorityPreview">
+            <span class="pp-label">Live Detection:</span>
+            <span class="pp-badge" id="ppBadge">Start typing below...</span>
+          </div>
+          <div class="field-group">
+            <label for="description">Complaint Description <span class="auto-tag">priority auto-detected from this</span></label>
+            <textarea id="description" rows="4" placeholder="e.g. Unauthorized transaction of Rs 5000 was deducted from my account without my knowledge..."></textarea>
+            <span class="field-error" id="descErr"></span>
+            <span class="char-count" id="charCount">0 / 500</span>
+          </div>
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <span class="btn-text">Submit Complaint</span>
+            <span class="hidden" id="btnLoader">Submitting...</span>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><p>ComplaintHub — Banking Complaint Management | Data connected to Tableau Dashboard</p></footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

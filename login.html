@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ComplaintHub — Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --blue:#1a56db;--blue-dark:#1240a8;--blue-light:#e8f0fe;
+      --green:#1d9e75;--red:#e24b4a;
+      --text:#111827;--text2:#4b5563;--text3:#9ca3af;
+      --border:#e5e7eb;--bg:#f3f4f8;--card:#ffffff;
+      --radius:16px;--font:'DM Sans',sans-serif;--font-d:'DM Serif Display',serif;
+    }
+    body{font-family:var(--font);background:var(--bg);min-height:100vh;display:flex;flex-direction:column}
+
+    /* ── Header ── */
+    .header{background:linear-gradient(135deg,#1240a8,#1a56db,#2563eb);padding:18px 40px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 16px rgba(26,86,219,.3)}
+    .logo{display:flex;align-items:center;gap:10px;color:white}
+    .logo-icon{font-size:22px}
+    .logo-text{font-family:var(--font-d);font-size:22px}
+    .header-sub{font-size:13px;color:rgba(255,255,255,.7);border-left:1px solid rgba(255,255,255,.25);padding-left:20px;margin-left:8px}
+
+    /* ── Main ── */
+    .main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+    .login-container{width:100%;max-width:900px}
+
+    .welcome{text-align:center;margin-bottom:40px}
+    .welcome h1{font-family:var(--font-d);font-size:36px;color:var(--text);margin-bottom:10px}
+    .welcome p{font-size:16px;color:var(--text2)}
+
+    /* ── Cards ── */
+    .cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px}
+    .role-card{background:var(--card);border:2px solid var(--border);border-radius:var(--radius);padding:36px 32px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+    .role-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--accent);border-radius:var(--radius) var(--radius) 0 0}
+    .role-card.customer{--accent:var(--blue)}
+    .role-card.admin{--accent:var(--green)}
+    .role-card:hover{border-color:var(--accent);box-shadow:0 8px 32px rgba(0,0,0,.1);transform:translateY(-2px)}
+    .role-card.selected{border-color:var(--accent);box-shadow:0 8px 32px rgba(26,86,219,.15)}
+
+    .card-icon{font-size:40px;margin-bottom:16px}
+    .card-title{font-family:var(--font-d);font-size:24px;color:var(--text);margin-bottom:8px}
+    .card-desc{font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:20px}
+    .card-features{list-style:none;display:flex;flex-direction:column;gap:6px}
+    .card-features li{font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px}
+    .card-features li::before{content:'✓';color:var(--accent);font-weight:700;font-size:12px}
+
+    /* ── Login Forms ── */
+    .login-box{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:32px 36px;box-shadow:0 4px 24px rgba(0,0,0,.08);max-width:480px;margin:0 auto;display:none}
+    .login-box.active{display:block;animation:fadeIn .3s ease}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .login-box h2{font-family:var(--font-d);font-size:24px;margin-bottom:4px;color:var(--text)}
+    .login-box p{font-size:13px;color:var(--text3);margin-bottom:24px}
+
+    .field{margin-bottom:16px}
+    .field label{display:block;font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px}
+    .field input{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-family:var(--font);font-size:15px;color:var(--text);background:#fafafa;outline:none;transition:border-color .2s,box-shadow .2s}
+    .field input:focus{border-color:var(--blue);background:white;box-shadow:0 0 0 3px rgba(26,86,219,.1)}
+
+    .login-btn{width:100%;padding:13px;border:none;border-radius:10px;font-family:var(--font);font-size:15px;font-weight:600;cursor:pointer;margin-top:8px;transition:all .2s}
+    .login-btn.customer-btn{background:var(--blue);color:white;box-shadow:0 4px 14px rgba(26,86,219,.35)}
+    .login-btn.customer-btn:hover{background:var(--blue-dark)}
+    .login-btn.admin-btn{background:var(--green);color:white;box-shadow:0 4px 14px rgba(29,158,117,.35)}
+    .login-btn.admin-btn:hover{background:#0f6e56}
+
+    .err-msg{background:#fdecea;border:1px solid #fca5a5;color:#c0392b;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:14px;display:none}
+    .back-link{text-align:center;margin-top:16px;font-size:13px;color:var(--text3)}
+    .back-link a{color:var(--blue);text-decoration:none;cursor:pointer}
+
+    footer{text-align:center;padding:20px;font-size:12px;color:var(--text3);border-top:1px solid var(--border);background:white}
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo"><span class="logo-icon">⬡</span><span class="logo-text">ComplaintHub</span></div>
+  <span class="header-sub">Banking Complaint Management System</span>
+</header>
+
+<main class="main">
+  <div class="login-container">
+
+    <div class="welcome">
+      <h1>Welcome to ComplaintHub</h1>
+      <p>Please select your role to continue</p>
+    </div>
+
+    <!-- Role Selection Cards -->
+    <div class="cards" id="roleCards">
+      <div class="role-card customer" onclick="showLogin('customer')">
+        <div class="card-icon">👤</div>
+        <div class="card-title">Customer</div>
+        <p class="card-desc">Submit and track your banking complaints. Get a unique complaint ID instantly.</p>
+        <ul class="card-features">
+          <li>Submit new complaints</li>
+          <li>Auto-priority detection</li>
+          <li>Get complaint ID instantly</li>
+          <li>Track your complaint status</li>
+        </ul>
+      </div>
+      <div class="role-card admin" onclick="showLogin('admin')">
+        <div class="card-icon">🛡️</div>
+        <div class="card-title">Admin</div>
+        <p class="card-desc">Manage all complaints, update statuses, and view analytics dashboard.</p>
+        <ul class="card-features" style="--accent:var(--green)">
+          <li>View all complaints</li>
+          <li>Filter by type, status, priority</li>
+          <li>Update complaint status</li>
+          <li>View KPI stats</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Customer Login Form -->
+    <div class="login-box" id="customerLogin">
+      <h2>Customer Login</h2>
+      <p>Enter your details to submit a complaint</p>
+      <div class="err-msg" id="custErr">Please fill in all fields.</div>
+      <div class="field"><label>Full Name</label><input type="text" id="custName" placeholder="e.g. Ravi Kumar" /></div>
+      <div class="field"><label>Phone Number</label><input type="tel" id="custPhone" placeholder="e.g. 9876543210" maxlength="10"/></div>
+      <button class="login-btn customer-btn" onclick="customerLogin()">Continue as Customer →</button>
+      <div class="back-link"><a onclick="goBack()">← Choose different role</a></div>
+    </div>
+
+    <!-- Admin Login Form -->
+    <div class="login-box" id="adminLogin">
+      <h2>Admin Login</h2>
+      <p>Enter admin credentials to access the dashboard</p>
+      <div class="err-msg" id="adminErr">Invalid credentials. Please try again.</div>
+      <div class="field"><label>Username</label><input type="text" id="adminUser" placeholder="admin" /></div>
+      <div class="field"><label>Password</label><input type="password" id="adminPass" placeholder="••••••••" /></div>
+      <button class="login-btn admin-btn" onclick="adminLogin()">Login as Admin →</button>
+      <div class="back-link"><a onclick="goBack()">← Choose different role</a></div>
+    </div>
+
+  </div>
+</main>
+
+<footer>ComplaintHub — Banking Complaint Management System | College Project</footer>
+
+<script>
+function showLogin(role) {
+  document.getElementById('roleCards').style.display = 'none';
+  document.querySelector('.welcome').style.marginBottom = '24px';
+  if (role === 'customer') {
+    document.getElementById('customerLogin').classList.add('active');
+    document.getElementById('custName').focus();
+  } else {
+    document.getElementById('adminLogin').classList.add('active');
+    document.getElementById('adminUser').focus();
+  }
+}
+
+function goBack() {
+  document.getElementById('roleCards').style.display = 'grid';
+  document.getElementById('customerLogin').classList.remove('active');
+  document.getElementById('adminLogin').classList.remove('active');
+  document.getElementById('custErr').style.display = 'none';
+  document.getElementById('adminErr').style.display = 'none';
+}
+
+function customerLogin() {
+  const name  = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const err   = document.getElementById('custErr');
+  if (!name || name.length < 2) { err.textContent = 'Please enter your full name.'; err.style.display = 'block'; return; }
+  if (!phone || phone.length < 10 || !/^\d+$/.test(phone)) { err.textContent = 'Please enter a valid 10-digit phone number.'; err.style.display = 'block'; return; }
+  err.style.display = 'none';
+  sessionStorage.setItem('customer_name', name);
+  sessionStorage.setItem('customer_phone', phone);
+  sessionStorage.setItem('role', 'customer');
+  window.location.href = 'index.html';
+}
+
+function adminLogin() {
+  const user = document.getElementById('adminUser').value.trim();
+  const pass = document.getElementById('adminPass').value;
+  const err  = document.getElementById('adminErr');
+  if (user === 'admin' && pass === 'mysql123') {
+    err.style.display = 'none';
+    sessionStorage.setItem('role', 'admin');
+    window.location.href = 'admin.html';
+  } else {
+    err.style.display = 'block';
+  }
+}
+
+// Allow Enter key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    if (document.getElementById('customerLogin').classList.contains('active')) customerLogin();
+    if (document.getElementById('adminLogin').classList.contains('active')) adminLogin();
+  }
+});
+
+// Redirect if not logged in
+if (!sessionStorage.getItem('role') && window.location.pathname.includes('login')) {
+  // already on login page, fine
+}
+</script>
+</body>
+</html>
