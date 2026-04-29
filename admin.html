@@ -8,12 +8,18 @@
   <link rel="stylesheet" href="style.css"/>
   <link rel="stylesheet" href="admin.css"/>
 </head>
+
 <body>
 <div class="page-wrapper">
+
   <header class="header">
     <div class="header-inner">
-      <div class="logo"><span class="logo-icon">⬡</span><span class="logo-text">ComplaintHub</span></div>
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">ComplaintHub</span>
+      </div>
       <p class="header-sub">Admin Dashboard</p>
+
       <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
         <span style="color:rgba(255,255,255,.75);font-size:13px">🛡️ Admin</span>
         <a href="login.html" class="admin-link" onclick="sessionStorage.clear()">Logout</a>
@@ -22,13 +28,18 @@
   </header>
 
   <div class="admin-wrapper">
+
+    <!-- Top Section -->
     <div class="admin-top">
       <div>
         <h1 class="admin-title">Complaint Management</h1>
         <p class="admin-sub">View, filter and update all customer complaints</p>
       </div>
+
       <div style="display:flex;gap:10px;align-items:center">
-        <a href="http://localhost:3000/export-csv" class="refresh-btn" style="text-decoration:none;background:#1d9e75;color:white;border-color:#1d9e75">⬇ Export CSV</a>
+        <a href="http://localhost:3000/export-csv" class="refresh-btn" style="text-decoration:none;background:#1d9e75;color:white;border-color:#1d9e75">
+          ⬇ Export CSV
+        </a>
         <button class="refresh-btn" onclick="loadStats();loadComplaints()">↻ Refresh</button>
       </div>
     </div>
@@ -42,19 +53,94 @@
       <div class="kpi-card kpi-green"><div class="kpi-num" id="kResolved">—</div><div class="kpi-label">Resolved</div></div>
     </div>
 
+    <!-- 🔥 Tableau Dashboard Section -->
+    <div class="tableau-section">
+      <h2 class="table-title">Analytics Dashboard</h2>
+
+ <div class='tableauPlaceholder' id='viz1777464853940' style='position: relative; width:100%; min-height:827px;'>
+  <noscript>
+    <a href='#'>
+      <img alt='Dashboard 1' src='https://public.tableau.com/static/images/Cu/CustomerComplaintAnalytics/Dashboard1/1_rss.png' style='border: none' />
+    </a>
+  </noscript>
+  <object class='tableauViz' style='display:none;'>
+    <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+    <param name='embed_code_version' value='3' />
+    <param name='site_root' value='' />
+    <param name='name' value='CustomerComplaintAnalytics/Dashboard1' />
+    <param name='tabs' value='no' />
+    <param name='toolbar' value='yes' />
+    <param name='static_image' value='https://public.tableau.com/static/images/Cu/CustomerComplaintAnalytics/Dashboard1/1.png' />
+    <param name='animate_transition' value='yes' />
+    <param name='display_static_image' value='yes' />
+    <param name='display_spinner' value='yes' />
+    <param name='display_overlay' value='yes' />
+    <param name='display_count' value='yes' />
+    <param name='language' value='en-GB' />
+  </object>
+</div>
+<script type='text/javascript'>
+  var divElement = document.getElementById('viz1777464853940');
+  var vizElement = divElement.getElementsByTagName('object')[0];
+  if (divElement.offsetWidth > 800) {
+    vizElement.style.width = '100%';
+    vizElement.style.height = '827px';
+  } else if (divElement.offsetWidth > 500) {
+    vizElement.style.width = '100%';
+    vizElement.style.height = '827px';
+  } else {
+    vizElement.style.width = '100%';
+    vizElement.style.height = '1377px';
+  }
+  var scriptElement = document.createElement('script');
+  scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+  vizElement.parentNode.insertBefore(scriptElement, vizElement);
+</script>
+    </div>
+
     <!-- Filters -->
     <div class="filters-bar">
-      <div class="filter-group"><label>Status</label>
-        <select id="fStatus"><option value="">All Status</option><option>Pending</option><option>In Progress</option><option>Resolved</option></select>
+      <div class="filter-group">
+        <label>Status</label>
+        <select id="fStatus">
+          <option value="">All Status</option>
+          <option>Pending</option>
+          <option>In Progress</option>
+          <option>Resolved</option>
+        </select>
       </div>
-      <div class="filter-group"><label>Type</label>
-        <select id="fType"><option value="">All Types</option><option>Credit Card</option><option>Debit Card</option><option>Loan</option><option>Other</option></select>
+
+      <div class="filter-group">
+        <label>Type</label>
+        <select id="fType">
+          <option value="">All Types</option>
+          <option>Credit Card</option>
+          <option>Debit Card</option>
+          <option>Loan</option>
+          <option>Other</option>
+        </select>
       </div>
-      <div class="filter-group"><label>Priority</label>
-        <select id="fPriority"><option value="">All Priority</option><option>High</option><option>Medium</option><option>Low</option></select>
+
+      <div class="filter-group">
+        <label>Priority</label>
+        <select id="fPriority">
+          <option value="">All Priority</option>
+          <option>High</option>
+          <option>Medium</option>
+          <option>Low</option>
+        </select>
       </div>
-      <div class="filter-group"><label>From Date</label><input type="date" id="fDateFrom"/></div>
-      <div class="filter-group"><label>To Date</label><input type="date" id="fDateTo"/></div>
+
+      <div class="filter-group">
+        <label>From Date</label>
+        <input type="date" id="fDateFrom"/>
+      </div>
+
+      <div class="filter-group">
+        <label>To Date</label>
+        <input type="date" id="fDateTo"/>
+      </div>
+
       <button class="filter-btn" onclick="loadComplaints()">Apply</button>
       <button class="filter-btn reset-btn" onclick="resetFilters()">Reset</button>
     </div>
@@ -65,23 +151,43 @@
         <h2 class="table-title">All Complaints</h2>
         <span class="table-count" id="tableCount">Loading...</span>
       </div>
+
       <div id="loadingMsg" class="loading-msg">⏳ Loading complaints...</div>
+
       <div style="overflow-x:auto">
         <table class="complaints-table" id="complaintsTable" style="display:none">
-          <thead><tr>
-            <th>Complaint ID</th><th>Customer</th><th>Bank</th><th>Card Number</th><th>Type</th>
-            <th>Priority</th><th>Sentiment</th><th>Date</th>
-            <th>Description</th><th>Status</th><th>Update Status</th>
-          </tr></thead>
+          <thead>
+            <tr>
+              <th>Complaint ID</th>
+              <th>Customer</th>
+              <th>Bank</th>
+              <th>Card Number</th>
+              <th>Type</th>
+              <th>Priority</th>
+              <th>Sentiment</th>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Status</th>
+              <th>Update Status</th>
+            </tr>
+          </thead>
           <tbody id="complaintsBody"></tbody>
         </table>
       </div>
-      <div id="emptyMsg" class="empty-msg" style="display:none">No complaints found for selected filters.</div>
+
+      <div id="emptyMsg" class="empty-msg" style="display:none">
+        No complaints found for selected filters.
+      </div>
     </div>
+
   </div>
 
-  <footer class="footer"><p>ComplaintHub Admin — All data synced with MySQL • Auto-refreshes every 30s</p></footer>
+  <footer class="footer">
+    <p>ComplaintHub Admin — All data synced with MySQL • Auto-refreshes every 30s</p>
+  </footer>
+
 </div>
+
 <script src="admin.js"></script>
 </body>
 </html>
